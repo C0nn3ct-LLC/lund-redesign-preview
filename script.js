@@ -6,6 +6,44 @@
 (function () {
   "use strict";
 
+  /* ---------- Private preview gate ---------- */
+  var GATE_PASSWORD = "Lund2027";
+  var gate = document.getElementById("preview-gate");
+  var gateForm = document.getElementById("preview-gate-form");
+  var gateInput = document.getElementById("preview-password");
+  var gateError = document.getElementById("preview-gate-error");
+  function unlockGate() {
+    if (gate) gate.setAttribute("hidden", "");
+    document.body.classList.remove("gated");
+  }
+  if (gate) {
+    var unlocked = false;
+    try {
+      unlocked = sessionStorage.getItem("lund-preview-unlocked") === "1";
+    } catch (e) {
+      unlocked = false;
+    }
+    if (unlocked) {
+      unlockGate();
+    } else {
+      document.body.classList.add("gated");
+    }
+    if (gateForm && gateInput) {
+      gateForm.addEventListener("submit", function (event) {
+        event.preventDefault();
+        if (gateInput.value === GATE_PASSWORD) {
+          try {
+            sessionStorage.setItem("lund-preview-unlocked", "1");
+          } catch (e) {}
+          unlockGate();
+        } else {
+          if (gateError) gateError.removeAttribute("hidden");
+          gateInput.select();
+        }
+      });
+    }
+  }
+
   /* ---------- Mobile nav ---------- */
   var navToggle = document.querySelector(".nav-toggle");
   var primaryNav = document.getElementById("primary-nav");
