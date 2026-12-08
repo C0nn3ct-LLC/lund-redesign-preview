@@ -11,6 +11,21 @@
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+  <!-- Private preview gate (password from Connect LLC's email) -->
+  <div class="preview-gate" id="preview-gate">
+    <div class="preview-gate-card">
+      <p class="preview-gate-logo">LUND</p>
+      <h2>Private design preview</h2>
+      <p>This is a preview of Lund's redesigned homepage, prepared by Connect LLC for the website redesign RFP. Please enter the password from our email to view it.</p>
+      <form id="preview-gate-form">
+        <label for="preview-password">Password</label>
+        <input type="password" id="preview-password" autocomplete="off" placeholder="Enter password">
+        <button class="button button-primary" type="submit">View preview</button>
+        <p class="preview-gate-error" id="preview-gate-error" role="alert" hidden>That password didn't match — please check the email from Connect LLC and try again.</p>
+      </form>
+    </div>
+  </div>
+
   <a class="skip-link" href="#main">Skip to main content</a>
 
   <!-- Utility bar -->
