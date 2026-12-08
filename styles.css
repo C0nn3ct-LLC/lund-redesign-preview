@@ -35,6 +35,7 @@ body {
   color: var(--ink);
   background: var(--cream);
   -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
 }
 
 h1, h2, h3 {
@@ -570,6 +571,15 @@ section { padding-block: 3.5rem; }
   body { font-size: 1rem; }
   section { padding-block: 2.5rem; }
 
+  /* Utility bar: phone numbers only, centred — tagline wraps badly on phones */
+  .utility-bar-text { display: none; }
+  .utility-bar-inner { justify-content: center; }
+
+  /* Header: tighter brand, Donate stays visible (primary CTA) */
+  .header-inner { gap: 0.6rem; padding-block: 0.6rem; }
+  .brand-mark { width: 36px; height: 36px; }
+  .brand-name { font-size: 1.45rem; }
+  .brand-sub { font-size: 0.64rem; letter-spacing: 0.22em; }
   .nav-toggle { display: block; }
   .primary-nav {
     display: none;
@@ -584,14 +594,31 @@ section { padding-block: 3.5rem; }
   .primary-nav ul { flex-direction: column; }
   .primary-nav a { padding: 0.7rem 0.4rem; }
   .search-button-label { display: none; }
-  .header-actions .button-small { display: none; }
+  .search-button { padding: 0.5rem 0.65rem; }
+
+  /* Hero: smaller headline, compact art, stats stacked one per line */
+  .hero-inner { padding-block: 2.25rem 2rem; gap: 1.75rem; }
+  .hero h1 { font-size: clamp(2rem, 9vw, 2.4rem); }
+  .hero .lead { font-size: 1.08rem; }
+  .hero-art { max-width: 300px; margin-inline: auto; }
+  .hero-stats { flex-direction: column; gap: 0.9rem; }
 
   .pathway-grid { grid-template-columns: 1fr; }
   .program-grid { grid-template-columns: 1fr; }
-  .impact-grid { grid-template-columns: 1fr 1fr; }
+  .impact-grid { grid-template-columns: 1fr; }
   .give-grid { grid-template-columns: 1fr; }
-  .hero-stats { gap: 1rem 1.5rem; }
   .hero-stat dd { font-size: 1.2rem; }
+}
+
+@media (max-width: 480px) {
+  /* Small phones: search hides so brand + menu + Donate all fit in the header */
+  .search-button { display: none; }
+  .site-search { display: none; }
+  /* Hero buttons go full-width and stacked — easy thumb targets */
+  .hero-actions { flex-direction: column; }
+  .hero-actions .button { width: 100%; text-align: center; }
+  .contact-form { padding: 1.4rem; }
+  .give-details { padding: 1.2rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {
